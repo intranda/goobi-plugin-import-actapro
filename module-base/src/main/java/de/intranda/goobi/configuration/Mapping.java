@@ -8,7 +8,8 @@ import org.apache.commons.configuration.ConfigurationException;
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
 import org.apache.commons.configuration.reloading.FileChangedReloadingStrategy;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
+
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 
 import lombok.extern.log4j.Log4j;
 
@@ -45,7 +46,7 @@ public class Mapping {
             config = new XMLConfiguration();
         }
         config.setReloadingStrategy(new FileChangedReloadingStrategy());
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
         return config;
     }
 
